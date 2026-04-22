@@ -44,8 +44,18 @@ function filterAndRenderProducts() {
     const onSale = document.getElementById('filter-sale').checked;
     const isNew = document.getElementById('filter-new').checked;
 
+    const urlParams = new URLSearchParams(window.location.search);
+    const searchQuery = urlParams.get('search') ? urlParams.get('search').toLowerCase() : '';
+
     // Filter array
     currentProducts = window.SportData.products.filter(p => {
+        // Search
+        if (searchQuery) {
+            const matchName = p.name.toLowerCase().includes(searchQuery);
+            const matchCategory = p.category.toLowerCase().includes(searchQuery);
+            if (!matchName && !matchCategory) return false;
+        }
+
         // Category
         if (category !== 'all' && p.category !== category) return false;
 
@@ -86,7 +96,15 @@ function renderShopProducts() {
     const container = document.getElementById('shop-products');
     const countEl = document.getElementById('results-count');
     
-    countEl.textContent = `Showing ${currentProducts.length} products`;
+    const urlParams = new URLSearchParams(window.location.search);
+    const searchQuery = urlParams.get('search');
+
+    if (searchQuery) {
+        countEl.textContent = `Found ${currentProducts.length} results for "${searchQuery}"`;
+    } else {
+        countEl.textContent = `Showing ${currentProducts.length} products`;
+    }
+    
     container.innerHTML = '';
 
     if (currentProducts.length === 0) {

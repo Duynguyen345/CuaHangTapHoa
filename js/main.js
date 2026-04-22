@@ -7,6 +7,7 @@ let wishlist = JSON.parse(localStorage.getItem('sz_wishlist')) || [];
 document.addEventListener('DOMContentLoaded', () => {
     initNavbar();
     initCartSidebar();
+    initSearch();
     updateCartCount();
     setupScrollAnimations();
 });
@@ -72,6 +73,57 @@ function initCartSidebar() {
 
     closeCartBtn.addEventListener('click', closeCart);
     cartOverlay.addEventListener('click', closeCart);
+}
+
+// --- SEARCH LOGIC ---
+function initSearch() {
+    // Inject search overlay HTML
+    const searchHTML = `
+        <div class="search-overlay" id="search-overlay">
+            <div class="search-container">
+                <button class="close-search" id="close-search"><i class="fas fa-times"></i></button>
+                <form id="search-form" class="search-form">
+                    <input type="text" id="search-input" placeholder="Search for products..." autocomplete="off" required>
+                    <button type="submit" class="search-submit"><i class="fas fa-search"></i></button>
+                </form>
+            </div>
+        </div>
+    `;
+    document.body.insertAdjacentHTML('beforeend', searchHTML);
+
+    const searchOverlay = document.getElementById('search-overlay');
+    const closeSearch = document.getElementById('close-search');
+    const searchForm = document.getElementById('search-form');
+    const searchInput = document.getElementById('search-input');
+
+    // Find search buttons in header
+    const searchBtns = document.querySelectorAll('.header-actions .action-btn i.fa-search');
+    searchBtns.forEach(icon => {
+        const btn = icon.parentElement;
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            searchOverlay.classList.add('open');
+            setTimeout(() => searchInput.focus(), 100);
+        });
+    });
+
+    closeSearch.addEventListener('click', () => {
+        searchOverlay.classList.remove('open');
+    });
+
+    searchOverlay.addEventListener('click', (e) => {
+        if (e.target === searchOverlay) {
+            searchOverlay.classList.remove('open');
+        }
+    });
+
+    searchForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const query = searchInput.value.trim();
+        if (query) {
+            window.location.href = \`shop.html?search=\${encodeURIComponent(query)}\`;
+        }
+    });
 }
 
 function addToCart(productId, quantity = 1, size = null, color = null) {
