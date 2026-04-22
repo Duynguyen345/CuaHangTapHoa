@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart | SportZone</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .page-header { padding: 120px 0 60px; text-align: center; }
+        
+        .cart-layout {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: var(--space-xxl);
+            padding-bottom: var(--space-xxl);
+        }
+
+        .cart-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .cart-table th {
+            text-align: left;
+            padding-bottom: var(--space-md);
+            border-bottom: 1px solid var(--glass-border);
+            color: var(--text-secondary);
+        }
+
+        .cart-table td {
+            padding: var(--space-lg) 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .cart-product {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+        }
+
+        .cart-product img {
+            width: 100px; height: 100px;
+            object-fit: cover;
+            border-radius: var(--radius-md);
+        }
+
+        .cart-product-info h4 { margin-bottom: 5px; }
+        .cart-product-info p { color: var(--text-secondary); font-size: 0.9rem; }
+
+        .qty-input {
+            display: flex; align-items: center; gap: 10px;
+            background: var(--surface-dark); padding: 5px 10px;
+            border-radius: var(--radius-md); width: max-content;
+        }
+
+        .btn-remove {
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+        }
+        .btn-remove:hover { color: var(--danger); }
+
+        .cart-summary {
+            background: var(--surface-dark);
+            padding: var(--space-xl);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--glass-border);
+            height: fit-content;
+        }
+
+        .summary-row {
+            display: flex; justify-content: space-between;
+            margin-bottom: var(--space-md);
+            color: var(--text-secondary);
+        }
+
+        .summary-total {
+            display: flex; justify-content: space-between;
+            margin-top: var(--space-md);
+            padding-top: var(--space-md);
+            border-top: 1px solid var(--glass-border);
+            font-size: 1.4rem; font-weight: 700; color: white;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 80px 0;
+            grid-column: 1 / -1;
+        }
+
+        @media (max-width: 900px) {
+            .cart-layout { grid-template-columns: 1fr; }
+            .cart-table thead { display: none; }
+            .cart-table td { display: block; padding: 10px 0; border: none; }
+            .cart-table tr { border-bottom: 1px solid var(--glass-border); padding: 20px 0; display: block;}
+            .td-price, .td-qty, .td-total { display: flex; justify-content: space-between; align-items: center; }
+            .td-price::before { content: 'Price: '; color: var(--text-secondary); }
+            .td-qty::before { content: 'Quantity: '; color: var(--text-secondary); }
+            .td-total::before { content: 'Total: '; color: var(--text-secondary); }
+            .btn-remove { margin-top: 10px; display: block; text-align: right;}
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container header-inner">
+            <a href="index.html" class="logo">Sport<span>Zone</span></a>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="shop.html">Shop</a>
+            </nav>
+            <div class="header-actions">
+                <a href="wishlist.html" class="action-btn"><i class="far fa-heart"></i></a>
+                <a href="cart.html" class="action-btn active">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <div class="page-header">
+        <div class="container animate-slide-up">
+            <h1 class="title-lg">Shopping <span class="text-gradient">Cart</span></h1>
+        </div>
+    </div>
+
+    <div class="container cart-layout animate-slide-up delay-100" id="cart-page-content">
+        <!-- Rendered by JS -->
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/cart.js"></script>
+</body>
+</html>

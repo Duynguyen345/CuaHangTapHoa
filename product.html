@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details | SportZone</title>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        .product-detail-section {
+            padding: 120px 0 var(--space-xxl);
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-xxl);
+        }
+
+        /* Image Gallery */
+        .product-gallery {
+            position: relative;
+        }
+
+        .main-image-container {
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            background: var(--surface-light);
+            border: 1px solid var(--glass-border);
+            height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: var(--space-md);
+        }
+
+        .main-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .thumbnail-list {
+            display: flex;
+            gap: var(--space-md);
+        }
+
+        .thumbnail {
+            width: 80px; height: 80px;
+            border-radius: var(--radius-sm);
+            border: 2px solid transparent;
+            overflow: hidden;
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+
+        .thumbnail.active {
+            border-color: var(--primary-color);
+        }
+
+        .thumbnail img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+        }
+
+        /* Product Info */
+        .product-info-wrapper {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .breadcrumb {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: var(--space-md);
+        }
+
+        .breadcrumb a:hover { color: var(--primary-color); }
+
+        .pd-title {
+            font-size: 2.5rem;
+            margin-bottom: var(--space-sm);
+        }
+
+        .pd-rating {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--warning);
+            margin-bottom: var(--space-lg);
+        }
+        .pd-rating span { color: var(--text-secondary); font-size: 0.9rem; }
+
+        .pd-price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+            margin-bottom: var(--space-lg);
+            display: flex; align-items: center; gap: 15px;
+        }
+        .pd-price .old-price {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            text-decoration: line-through;
+            font-weight: 400;
+        }
+
+        .pd-description {
+            color: var(--text-secondary);
+            margin-bottom: var(--space-xl);
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        /* Options */
+        .option-group {
+            margin-bottom: var(--space-lg);
+        }
+
+        .option-title {
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .options-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .option-btn {
+            padding: 8px 16px;
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-md);
+            background: rgba(255,255,255,0.05);
+            color: var(--text-primary);
+            transition: var(--transition-fast);
+        }
+
+        .option-btn:hover {
+            border-color: rgba(255,255,255,0.3);
+        }
+
+        .option-btn.active {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+            color: white;
+            box-shadow: 0 4px 10px rgba(0,102,255,0.3);
+        }
+
+        /* Color dots */
+        .color-dot {
+            width: 30px; height: 30px;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+        .color-dot.active {
+            border-color: white;
+            transform: scale(1.1);
+        }
+
+        /* Actions */
+        .action-row {
+            display: flex;
+            gap: var(--space-md);
+            margin-top: var(--space-xl);
+            padding-top: var(--space-xl);
+            border-top: 1px solid var(--glass-border);
+        }
+
+        .qty-selector {
+            display: flex;
+            align-items: center;
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-full);
+            padding: 5px;
+            background: rgba(255,255,255,0.05);
+        }
+
+        .qty-selector button {
+            width: 40px; height: 40px;
+            border-radius: 50%;
+            color: var(--text-primary);
+            display: flex; align-items: center; justify-content: center;
+        }
+        .qty-selector button:hover { background: rgba(255,255,255,0.1); }
+        .qty-selector input {
+            width: 40px; text-align: center;
+            background: transparent; border: none; color: white; font-weight: 600;
+        }
+
+        .btn-add { flex: 1; }
+
+        .btn-wishlist {
+            width: 50px; height: 50px;
+            border-radius: 50%;
+            border: 1px solid var(--glass-border);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.2rem;
+            transition: var(--transition-fast);
+        }
+        .btn-wishlist:hover { background: rgba(255,255,255,0.1); }
+        .btn-wishlist.active { color: var(--danger); border-color: var(--danger); }
+
+        /* Features */
+        .features-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-md);
+            margin-top: var(--space-xl);
+        }
+        .feature-item {
+            display: flex; align-items: center; gap: 10px;
+            color: var(--text-secondary);
+        }
+        .feature-item i { color: var(--secondary-color); }
+
+        /* Similar Products */
+        .similar-section {
+            padding: var(--space-xxl) 0;
+            background: var(--surface-dark);
+        }
+
+        @media (max-width: 900px) {
+            .product-grid { grid-template-columns: 1fr; gap: var(--space-lg); }
+            .main-image-container { height: 400px; }
+        }
+        @media (max-width: 480px) {
+            .action-row { flex-wrap: wrap; }
+            .btn-add { order: 3; min-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-inner">
+            <a href="index.html" class="logo">Sport<span>Zone</span></a>
+            
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="shop.html?category=shoes">Shoes</a>
+                <a href="shop.html?category=clothing">Clothing</a>
+            </nav>
+
+            <div class="header-actions">
+                <a href="#" class="action-btn"><i class="fas fa-search"></i></a>
+                <a href="wishlist.html" class="action-btn">
+                    <i class="far fa-heart"></i>
+                </a>
+                <a href="#" class="action-btn" id="cart-btn">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </a>
+                <button class="action-btn mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <div class="cart-sidebar" id="cart-sidebar">
+        <!-- Reused component -->
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button class="close-cart" id="close-cart"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="cart-items-container" id="cart-items"></div>
+        <div class="cart-footer">
+            <div class="cart-total"><span>Total:</span><span id="cart-subtotal">$0.00</span></div>
+            <a href="checkout.html" class="btn btn-primary">Checkout</a>
+            <a href="cart.html" class="btn btn-outline" style="width:100%">View Cart Page</a>
+        </div>
+    </div>
+
+    <!-- Product Details Section -->
+    <section class="product-detail-section">
+        <div class="container">
+            <div id="product-container">
+                <!-- Injected via JS -->
+                <div style="text-align:center; padding: 100px;">
+                    <i class="fas fa-spinner fa-spin fa-3x" style="color:var(--primary-color)"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Similar Products -->
+    <section class="similar-section">
+        <div class="container">
+            <h2 class="title-md" style="margin-bottom: var(--space-xl);">You Might Also <span class="text-gradient">Like</span></h2>
+            <div class="products-grid" id="similar-products">
+                <!-- Injected via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom" style="border-top: none;">
+                <p>&copy; 2026 SportZone. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/product.js"></script>
+</body>
+</html>
